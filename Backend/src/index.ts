@@ -1,18 +1,14 @@
-import express from "express";
+import express, { Router } from "express";
 import "dotenv/config"
-import { env } from "./config/env.js";
-const {PORT,CLIENT_URL,NODE_ENV} = env
+import  { env } from "./config/env.js";
+import appRoutes from "./routes/index.js"
+
+const router = Router()
 const app = express();
 
+router.use("/",appRoutes )
 
-app.get("/api/cookie/set",(req,res)=>{
-    res.cookie("theme","dark",{httpOnly: true,maxAge: 60*60*100})
-    res.json({
-        'message': "cookie set",
-        'status': 200,
-        'cp':"success"
-    })
-})
-app.listen(PORT,()=>{
-    console.log(`Server running on port: http://localhost:${PORT}`)
+
+app.listen(env.PORT,()=>{
+    console.log(`Server running on port: http://localhost:${env.PORT}`)
 });
