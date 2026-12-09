@@ -1,8 +1,20 @@
-import { gethealth } from "../controllers/health.controller.js";
+import { gethealth, checkDb } from "../controllers/health.controller.js"
 import { Router } from "express";
 
-const router = Router();
+export const healthRouter = Router();
 
-router.get("/",gethealth)
+healthRouter.get("/", gethealth);
+healthRouter.get("/db", checkDb);
 
-export default router;
+
+
+
+
+
+// export class HealthRoutes{
+//     public readonly router = Router()
+
+//     constructor(private readonly controller:HealthController){
+//         this.router.get("/",this.controller.check)
+//     }
+// } 

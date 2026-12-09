@@ -35,4 +35,10 @@ service: Contains business logic and performs application operations.
 
 #packages:
 1 dotenv
-2 
+
+
+
+falsy values = 0,"",false,NaN,undefined,,null
+
+?? is used for both truthy values
+and || is used for atleast one falsy value
