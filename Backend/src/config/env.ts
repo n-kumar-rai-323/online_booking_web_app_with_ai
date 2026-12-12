@@ -42,12 +42,14 @@ const readRequired = (name: string): string => {
 
 }
 
+
 export const env = {
     PORT: readPort(),
     NODE_ENVS: readNodeEnv(),
     DATABASE_URL: readRequired("DATABASE_URL"),
+    MONGODB_URL: readRequired("MONGODB_URL")
 
-} as const;
+}
 
 
 
@@ -68,3 +70,11 @@ export const env = {
 //     CLIENT_URL: required("CLIENT_URL"),
 //     NODE_ENV: process.env.NODE_ENV ?? "development"
 // } as const
+
+
+
+
+
+
+
+

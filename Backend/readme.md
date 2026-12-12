@@ -35,6 +35,8 @@ service: Contains business logic and performs application operations.
 
 #packages:
 1 dotenv
+2 npm i pg: for postgres
+3 npm i -D @types/pg: to run typescipt commands and features of pg
 
 
 

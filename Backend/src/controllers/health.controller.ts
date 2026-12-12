@@ -14,7 +14,7 @@ export function gethealth(_req: Request, res: Response) {
 
 export const checkDb = async (_req: Request, res: Response): Promise<void> => {
     try {
-        await checkDatabase()
+        await checkDatabase();
 
         res.json({
             data: {
